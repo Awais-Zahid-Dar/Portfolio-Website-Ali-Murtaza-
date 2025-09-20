@@ -1,0 +1,14 @@
+# Enable URL rewriting
+RewriteEngine On
+RewriteBase /
+
+# Redirect specific file to a custom clean URL
+RewriteRule ^all$ single-project.html [L]
+
+# Redirect clean URLs (without .html) to their corresponding .html files
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([a-zA-Z0-9\-\+]+)$ $1.html [L]
+
+# Optional SEO Redirect: Redirect from .html to clean URL (e.g., /page.html → /page)
+RewriteCond %{THE_REQUEST} \s/+([^\s]+)\.html [NC]
+RewriteRule ^ %1 [R=301,L]
